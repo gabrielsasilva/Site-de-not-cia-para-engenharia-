@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .painel {
+            max-width: 1280px;
+            margin: 30px auto;
+        }
+
+        .card-principal {
+            border: none;
+            border-radius: 22px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .titulo {
+            color: #003366;
+            font-weight: 800;
+        }
+
+        .nav-tabs .nav-link {
+            color: #003366;
+            font-weight: 600;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .nav-tabs .nav-link.active {
+            background: #003366;
+            color: white;
+        }
+
+        .ql-toolbar.ql-snow,
+        .ql-container.ql-snow {
+            border-color: #d8e0eb;
+        }
+
+        .ql-toolbar.ql-snow {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            background: #fdfdfd;
+        }
+
+        .ql-container.ql-snow {
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            font-size: 18px;
+        }
+
+        #editor {
+            height: 360px;
+            background: white;
+        }
+
+        .noticia-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .inscrito-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .stats-box {
+            background: #eef3f9;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .stats-numero {
+            font-size: 30px;
+            font-weight: 800;
+            color: #003366;
+        }
+
+        .bloco-lateral {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                white-space: nowrap;
+            }
+
+            .nav-tabs .nav-item {
+                flex: 0 0 auto;
+            }
+
+            #editor {
+                height: 240px;
+            }
+        }
+
+        /* fonts para ficar mais parecido com Word */
+        .ql-font-arial {
+            font-family: Arial, sans-serif;
+        }
+
+        .ql-font-times-new-roman {
+            font-family: "Times New Roman", serif;
+        }
+
+        .ql-font-courier-new {
+            font-family: "Courier New", monospace;
+        }
+
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before {
+            content: "Arial";
+            font-family: Arial, sans-serif;
+        }
+
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times-new-roman"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times-new-roman"]::before {
+            content: "Times New Roman";
+            font-family: "Times New Roman", serif;
+        }
+
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="courier-new"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="courier-new"]::before {
+            content: "Courier New";
+            font-family: "Courier New", monospace;
+        }
+
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before { content: "12"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before { content: "14"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="16px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16px"]::before { content: "16"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before { content: "18"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before { content: "24"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="32px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="32px"]::before { content: "32"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="42px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="42px"]::before { content: "42"; }
+    </style>
+</head>
+<body>
+
+<div class="container painel">
+    <div class="card card-principal p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="titulo mb-0">Painel Administrativo</h2>
+            <div>
+                <a href="/" class="btn btn-secondary btn-sm">Ver site</a>
+                <a href="/logout" class="btn btn-danger btn-sm">Sair</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for categoria, mensagem in messages %}
+              <div class="alert
+                {% if categoria == 'sucesso' %}alert-success
+                {% elif categoria == 'erro' %}alert-danger
+                {% else %}alert-info{% endif %}
+                alert-dismissible fade show" role="alert">
+                {{ mensagem }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#painel" type="button">Painel</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#inscritos" type="button">Inscritos <span class="badge bg-light text-dark ms-1">{{ total_inscritos }}</span></button></li>
+        </ul>
+
+        <div class="tab-content mt-4">
+
+            <div class="tab-pane fade show active" id="painel">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <form id="form-postar" method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label">Título</label>
+                                <input type="text" name="titulo" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Conteúdo</label>
+
+                                <div id="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font">
+                                            <option selected value="arial"></option>
+                                            <option value="times-new-roman"></option>
+                                            <option value="courier-new"></option>
+                                        </select>
+                                        <select class="ql-size">
+                                            <option value="12px"></option>
+                                            <option value="14px"></option>
+                                            <option selected value="16px"></option>
+                                            <option value="18px"></option>
+                                            <option value="24px"></option>
+                                            <option value="32px"></option>
+                                            <option value="42px"></option>
+                                        </select>
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold"></button>
+                                        <button class="ql-italic"></button>
+                                        <button class="ql-underline"></button>
+                                        <button class="ql-strike"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color"></select>
+                                        <select class="ql-background"></select>
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1"></button>
+                                        <button class="ql-header" value="2"></button>
+                                        <button class="ql-blockquote"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered"></button>
+                                        <button class="ql-list" value="bullet"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-align" value=""></button>
+                                        <button class="ql-align" value="center"></button>
+                                        <button class="ql-align" value="right"></button>
+                                        <button class="ql-align" value="justify"></button>
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-link"></button>
+                                        <button class="ql-clean"></button>
+                                    </span>
+                                </div>
+
+                                <div id="editor"></div>
+                                <input type="hidden" name="conteudo" id="conteudo">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Data</label>
+                                    <input name="data" type="date" class="form-control" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Fonte</label>
+                                    <input name="fonte" class="form-control" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Autor</label>
+                                    <input name="autor" class="form-control" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Categoria</label>
+                                    <select name="categoria" class="form-select" required>
+                                        <option value="Eventos">Eventos</option>
+                                        <option value="Avisos">Avisos</option>
+                                        <option value="Acadêmico">Acadêmico</option>
+                                        <option value="Estágio">Estágio</option>
+                                        <option value="Projetos">Projetos</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Galeria de imagens</label>
+                                <input type="file" name="imagens" class="form-control" multiple>
+                            </div>
+
+                            <div class="form-check mb-2">
+                                <input type="checkbox" name="destaque" class="form-check-input" id="destaque">
+                                <label class="form-check-label" for="destaque">Colocar em destaque</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input type="checkbox" name="fixada" class="form-check-input" id="fixada">
+                                <label class="form-check-label" for="fixada">Fixar no topo</label>
+                            </div>
+
+                            <button class="btn btn-success">Publicar notícia</button>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <h4 class="mb-3">Notícias publicadas</h4>
+
+                        {% for n in noticias %}
+                        <div class="noticia-card">
+                            <div class="fw-bold fs-5">{{ n['titulo'] }}</div>
+                            <div class="text-muted small mb-2">
+                                {{ n['categoria'] }} | {{ n['autor'] }} | {{ n['data'] }} | {{ n['views'] }} visualizações
+                            </div>
+
+                            <a href="/noticia/{{ n['id'] }}" class="btn btn-primary btn-sm">Ver</a>
+                            <a href="/editar/{{ n['id'] }}" class="btn btn-warning btn-sm">Editar</a>
+                            <a href="/deletar/{{ n['id'] }}" class="btn btn-danger btn-sm">Excluir</a>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-info mb-0">Nenhuma notícia cadastrada ainda.</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="stats-box">
+                            <div>Total de visualizações</div>
+                            <div class="stats-numero">{{ total_views_site }}</div>
+                        </div>
+
+                        <div class="stats-box">
+                            <div>Total de inscritos</div>
+                            <div class="stats-numero">{{ total_inscritos }}</div>
+                        </div>
+
+                        <div class="bloco-lateral">
+                            <h5 class="mb-3">Configurações do site</h5>
+                            <form method="POST" action="/config">
+                                <div class="mb-3">
+                                    <label class="form-label">E-mail do site</label>
+                                    <input type="text" name="email" value="{{ config['email'] }}" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Criadores do site</label>
+                                    <textarea name="criadores" class="form-control" rows="5" placeholder="Um nome por linha">{{ config['criadores'] }}</textarea>
+                                    <div class="form-text">Coloque um criador por linha.</div>
+                                </div>
+
+                                <button class="btn btn-success w-100">Salvar alterações</button>
+                            </form>
+                        </div>
+
+                        <div class="bloco-lateral">
+                            <h5 class="mb-3">Mais vistas</h5>
+                            <canvas id="graficoViews" height="180"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="inscritos">
+                <div class="stats-box">
+                    <div>Total de inscritos</div>
+                    <div class="stats-numero">{{ total_inscritos }}</div>
+                </div>
+
+                {% for inscrito in inscritos %}
+                <div class="inscrito-card d-flex justify-content-between align-items-center">
+                    <div>{{ inscrito['email'] }}</div>
+                    <a href="/remover-inscrito/{{ inscrito['id'] }}" class="btn btn-outline-danger btn-sm">Remover</a>
+                </div>
+                {% else %}
+                <div class="alert alert-info mb-0">Nenhum e-mail cadastrado até agora.</div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.quilljs.com/1.3.7/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const Font = Quill.import('formats/font');
+Font.whitelist = ['arial', 'times-new-roman', 'courier-new'];
+Quill.register(Font, true);
+
+const Size = Quill.import('attributors/style/size');
+Size.whitelist = ['12px', '14px', '16px', '18px', '24px', '32px', '42px'];
+Quill.register(Size, true);
+
+const quill = new Quill('#editor', {
+    theme: 'snow',
+    modules: { toolbar: '#toolbar' }
+});
+
+document.querySelector('#form-postar').onsubmit = function () {
+    document.querySelector('#conteudo').value = quill.root.innerHTML;
+};
+
+const labels = [
+    {% for item in ranking %}
+        "{{ item['titulo']|replace('"', '') }}",
+    {% endfor %}
+];
+
+const dados = [
+    {% for item in ranking %}
+        {{ item['views'] }},
+    {% endfor %}
+];
+
+const grafico = document.getElementById('graficoViews');
+if (grafico) {
+    new Chart(grafico, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Visualizações',
+                data: dados
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true }
+            }
+        }
+    });
+}
+</script>
+
+</body>
+</html>

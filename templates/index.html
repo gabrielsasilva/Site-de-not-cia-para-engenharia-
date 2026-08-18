@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENGENHARIA NEWS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f7f9fc;
+            color: #1f2937;
+            font-family: Arial, sans-serif;
+        }
+
+        .topo {
+            background: linear-gradient(90deg, #003366, #0055aa);
+            color: white;
+            padding: 28px 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo {
+            font-size: 15px;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .caixa-principal {
+            max-width: 1150px;
+            margin: 30px auto;
+        }
+
+        .busca-box {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .abas-home {
+            margin-bottom: 25px;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            display: flex;
+            padding-bottom: 4px;
+        }
+
+        .abas-home .nav-link {
+            color: #003366;
+            font-weight: 600;
+            border-radius: 999px;
+            margin-right: 8px;
+            flex: 0 0 auto;
+            background: white;
+            border: 1px solid #dbe3ee;
+            padding: 10px 16px;
+        }
+
+        .abas-home .nav-link.active {
+            background-color: #003366;
+            color: white;
+            border-color: #003366;
+        }
+
+        .secao-titulo {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #003366;
+        }
+
+        .destaque-card,
+        .fixada-card,
+        .noticia-card {
+            border: none;
+            border-radius: 22px;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .destaque-card {
+            margin-bottom: 28px;
+        }
+
+        .titulo-destaque a,
+        .titulo-noticia a {
+            text-decoration: none;
+            color: #111827;
+        }
+
+        .titulo-destaque a:hover,
+        .titulo-noticia a:hover {
+            color: #0055aa;
+        }
+
+        .titulo-destaque {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .titulo-noticia {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .resumo {
+            color: #374151;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .info {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .imagem-card {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .imagem-pequena {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .badge-custom {
+            background: #003366;
+            color: white;
+            font-size: 13px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .badge-fixada {
+            background: #6b7280;
+            color: white;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .btn-ler {
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+
+        .btn-ler:hover {
+            background: #0055aa;
+            color: white;
+        }
+
+        .rodape {
+            background: linear-gradient(180deg, #eef3f9, #e4ebf5);
+            margin-top: 60px;
+            padding: 35px 15px;
+            border-top: 1px solid #d8e0eb;
+        }
+
+        .rodape-titulo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #003366;
+            margin-bottom: 12px;
+        }
+
+        .rodape-email {
+            font-size: 18px;
+            font-weight: 700;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        .rodape-criador {
+            font-size: 15px;
+            color: #4b5563;
+            margin-bottom: 6px;
+        }
+
+        .btn-admin {
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-weight: 600;
+        }
+
+        .sem-imagem {
+            width: 100%;
+            height: 270px;
+            border-radius: 16px;
+            background: #eef2f7;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .alert-home {
+            border: none;
+            border-radius: 16px;
+            padding: 16px 18px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .topo {
+                padding: 22px 12px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .subtitulo {
+                font-size: 13px;
+            }
+
+            .caixa-principal {
+                margin: 18px auto;
+                padding: 0 10px;
+            }
+
+            .titulo-destaque {
+                font-size: 28px;
+            }
+
+            .titulo-noticia {
+                font-size: 21px;
+            }
+
+            .imagem-card,
+            .imagem-pequena,
+            .sem-imagem {
+                height: 210px;
+            }
+
+            .btn-ler {
+                width: 100%;
+            }
+
+            .rodape-titulo {
+                font-size: 18px;
+            }
+
+            .rodape-email {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topo text-center">
+    <div class="logo">ENGENHARIA NEWS</div>
+    <div class="subtitulo">Para Alunos</div>
+</div>
+
+<div class="container caixa-principal">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for categoria, mensagem in messages %}
+          <div class="alert-home
+            {% if categoria == 'sucesso' %}alert alert-success
+            {% elif categoria == 'erro' %}alert alert-danger
+            {% else %}alert alert-info{% endif %}">
+            {{ mensagem }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="busca-box">
+        <form method="GET" action="/" class="row g-2">
+            <div class="col-md-6">
+                <input type="text" name="q" class="form-control" placeholder="Buscar notícia..." value="{{ q }}">
+            </div>
+            <div class="col-md-4">
+                <select name="categoria" class="form-select">
+                    <option value="">Todas as categorias</option>
+                    {% for cat in categorias %}
+                        <option value="{{ cat }}" {% if categoria == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button class="btn btn-primary">Buscar</button>
+            </div>
+        </form>
+    </div>
+
+    <ul class="nav abas-home">
+        <li class="nav-item">
+            <a class="nav-link {% if not categoria %}active{% endif %}" href="/">Todas</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if categoria == 'Eventos' %}active{% endif %}" href="/?categoria=Eventos">Eventos</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if categoria == 'Avisos' %}active{% endif %}" href="/?categoria=Avisos">Avisos</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if categoria == 'Acadêmico' %}active{% endif %}" href="/?categoria=Acadêmico">Acadêmico</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if categoria == 'Estágio' %}active{% endif %}" href="/?categoria=Estágio">Estágio</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if categoria == 'Projetos' %}active{% endif %}" href="/?categoria=Projetos">Projetos</a>
+        </li>
+    </ul>
+
+    {% if destaque and not categoria and not q %}
+    <div class="destaque-card">
+        <span class="badge-custom">Destaque</span>
+
+        <div class="titulo-destaque mb-3">
+            <a href="/noticia/{{ destaque['id'] }}">{{ destaque['titulo'] }}</a>
+        </div>
+
+        {% if destaque['imagens'] %}
+            <img src="/static/uploads/{{ destaque['imagens'][0] }}" class="imagem-card mb-3">
+        {% else %}
+            <div class="sem-imagem mb-3">Sem imagem</div>
+        {% endif %}
+
+        <div class="resumo mb-3">{{ destaque['resumo'] }}</div>
+
+        <div class="info mb-3">
+            {{ destaque['data'] }} | {{ destaque['fonte'] }} | {{ destaque['autor'] }} | {{ destaque['tempo'] }} min de leitura
+        </div>
+
+        <a href="/noticia/{{ destaque['id'] }}" class="btn btn-ler">Ler matéria completa</a>
+    </div>
+    {% endif %}
+
+    {% if fixadas and not categoria and not q %}
+    <div class="mb-4">
+        <div class="secao-titulo">Notícias Fixadas</div>
+        <div class="row">
+            {% for n in fixadas %}
+            <div class="col-md-4 mb-3">
+                <div class="fixada-card h-100">
+                    <span class="badge-fixada">Fixada</span>
+                    {% if n['imagens'] %}
+                        <img src="/static/uploads/{{ n['imagens'][0] }}" class="imagem-pequena mb-3">
+                    {% endif %}
+                    <div class="fw-bold fs-5 mb-2">
+                        <a href="/noticia/{{ n['id'] }}" style="text-decoration:none; color:#111827;">
+                            {{ n['titulo'] }}
+                        </a>
+                    </div>
+                    <div class="small text-muted mb-2">
+                        {{ n['categoria'] }} | {{ n['tempo'] }} min
+                    </div>
+                    <div class="resumo mb-3">{{ n['resumo'] }}</div>
+                    <a href="/noticia/{{ n['id'] }}" class="btn btn-ler btn-sm">Ler mais</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="secao-titulo">Últimas Notícias</div>
+
+    {% for noticia in noticias %}
+    <div class="noticia-card mb-4">
+        <div class="row g-3 align-items-start">
+            <div class="col-md-4">
+                {% if noticia['imagens'] %}
+                    <img src="/static/uploads/{{ noticia['imagens'][0] }}" class="imagem-card">
+                {% else %}
+                    <div class="sem-imagem">Sem imagem</div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-8">
+                <span class="badge bg-dark mb-2">{{ noticia['categoria'] }}</span>
+
+                <div class="titulo-noticia mb-2">
+                    <a href="/noticia/{{ noticia['id'] }}">{{ noticia['titulo'] }}</a>
+                </div>
+
+                <div class="resumo mb-2">{{ noticia['resumo'] }}</div>
+
+                <div class="info mb-3">
+                    {{ noticia['data'] }} | {{ noticia['fonte'] }} | {{ noticia['autor'] }} | {{ noticia['tempo'] }} min de leitura | {{ noticia['views'] }} visualizações
+                </div>
+
+                <a href="/noticia/{{ noticia['id'] }}" class="btn btn-ler btn-sm">Ler mais</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">Nenhuma notícia encontrada.</div>
+    {% endfor %}
+
+</div>
+
+<div class="rodape text-center">
+    <div class="rodape-titulo">Tem notícias ou sugestões? Envie-nos um e-mail</div>
+    <div class="rodape-email">📧 {{ config['email'] }}</div>
+
+    {% if config['lista_criadores'] %}
+        {% for nome in config['lista_criadores'] %}
+            <div class="rodape-criador">🧑‍💻 {{ nome }}</div>
+        {% endfor %}
+    {% else %}
+        <div class="rodape-criador">🧑‍💻 {{ config['criador'] }}</div>
+    {% endif %}
+
+    <a href="/login" class="btn btn-outline-dark btn-admin">Área do Administrador</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ noticia['titulo'] }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f7f9fc;
+            color: #1f2937;
+            font-family: Arial, sans-serif;
+        }
+
+        .topo {
+            background: linear-gradient(90deg, #003366, #0055aa);
+            color: white;
+            padding: 28px 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo {
+            font-size: 15px;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .pagina {
+            max-width: 1180px;
+            margin: 30px auto;
+        }
+
+        .card-principal,
+        .card-lateral,
+        .card-inscricao {
+            background: white;
+            border: none;
+            border-radius: 22px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .card-principal {
+            padding: 26px;
+        }
+
+        .card-lateral,
+        .card-inscricao {
+            padding: 20px;
+        }
+
+        .categoria-badge {
+            display: inline-block;
+            background: #003366;
+            color: white;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .titulo {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #111827;
+            margin-bottom: 14px;
+        }
+
+        .info {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .imagem-principal {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 22px;
+        }
+
+        .galeria-titulo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #003366;
+            margin: 8px 0 14px 0;
+        }
+
+        .miniatura {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .conteudo {
+            font-size: 19px;
+            line-height: 1.9;
+            color: #374151;
+            margin-top: 8px;
+        }
+
+        .conteudo img {
+            max-width: 100%;
+            border-radius: 12px;
+        }
+
+        .conteudo p {
+            margin-bottom: 1rem;
+        }
+
+        .btn-voltar,
+        .btn-inscrever {
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+
+        .btn-voltar:hover,
+        .btn-inscrever:hover {
+            background: #0055aa;
+            color: white;
+        }
+
+        .lateral-titulo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #003366;
+            margin-bottom: 18px;
+        }
+
+        .noticia-relacionada {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+        }
+
+        .noticia-relacionada:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .noticia-relacionada a {
+            text-decoration: none;
+            color: #111827;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .noticia-relacionada a:hover {
+            color: #0055aa;
+        }
+
+        .rodape-lateral {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .rodape-lateral strong {
+            color: #003366;
+        }
+
+        .titulo-inscricao {
+            font-size: 22px;
+            font-weight: 800;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .topo {
+                padding: 22px 12px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .subtitulo {
+                font-size: 13px;
+            }
+
+            .pagina {
+                margin: 18px auto;
+                padding: 0 10px;
+            }
+
+            .card-principal,
+            .card-lateral,
+            .card-inscricao {
+                border-radius: 18px;
+            }
+
+            .card-principal {
+                padding: 18px;
+            }
+
+            .card-lateral,
+            .card-inscricao {
+                padding: 18px;
+            }
+
+            .titulo {
+                font-size: 30px;
+            }
+
+            .conteudo {
+                font-size: 17px;
+                line-height: 1.8;
+            }
+
+            .imagem-principal {
+                max-height: 260px;
+            }
+
+            .miniatura {
+                height: 110px;
+            }
+
+            .btn-voltar,
+            .btn-inscrever {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topo text-center">
+    <div class="logo">ENGANHARIA NEWS</div>
+    <div class="subtitulo">PARA ALUNOS</div>
+</div>
+
+<div class="container pagina">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card-principal">
+                <div class="categoria-badge">{{ noticia['categoria'] }}</div>
+
+                <div class="titulo">{{ noticia['titulo'] }}</div>
+
+                <div class="info">
+                    {{ noticia['data'] }} | {{ noticia['fonte'] }} | {{ noticia['autor'] }} | {{ noticia['tempo'] }} min de leitura | {{ noticia['views'] }} visualizações
+                </div>
+
+                {% if noticia['imagens'] %}
+                    <img src="/static/uploads/{{ noticia['imagens'][0] }}" class="imagem-principal">
+                {% endif %}
+
+                {% if noticia['imagens']|length > 1 %}
+                <div class="galeria-titulo">Galeria</div>
+                <div class="row mb-4">
+                    {% for img in noticia['imagens'][1:] %}
+                    <div class="col-6 col-md-4 mb-3">
+                        <img src="/static/uploads/{{ img }}" class="miniatura">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="conteudo">
+                    {{ noticia['conteudo'] | safe }}
+                </div>
+
+                <div class="card-inscricao mt-4">
+                    <div class="titulo-inscricao">Quer receber novas notícias? Coloque seu e-mail</div>
+                    <form method="POST" action="/inscrever" class="row g-2">
+                        <div class="col-md-8">
+                            <input type="email" name="email" class="form-control" placeholder="Digite seu e-mail" required>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button class="btn btn-inscrever">Cadastrar</button>
+                        </div>
+                    </form>
+                    <p class="text-muted mt-3 mb-0">
+                        As notificações automáticas no celular e no PC ficam completas quando o site estiver online.
+                    </p>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/" class="btn btn-voltar">Voltar para a página inicial</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-lateral">
+                <div class="lateral-titulo">Outras notícias</div>
+
+                {% for item in relacionadas %}
+                <div class="noticia-relacionada">
+                    <a href="/noticia/{{ item['id'] }}">{{ item['titulo'] }}</a>
+                    {% if item['categoria'] %}
+                    <small>{{ item['categoria'] }}</small>
+                    {% endif %}
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">Sem outras notícias no momento.</p>
+                {% endfor %}
+
+                <div class="rodape-lateral">
+                    <div><strong>Contato:</strong> {{ config['email'] }}</div>
+                    <div class="mt-2"><strong>Criadores:</strong></div>
+                    {% if config['lista_criadores'] %}
+                        {% for nome in config['lista_criadores'] %}
+                            <div>- {{ nome }}</div>
+                        {% endfor %}
+                    {% else %}
+                        <div>- {{ config['criador'] }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+if ("Notification" in window) {
+    Notification.requestPermission().then(function(permission) {
+        console.log("Permissão de notificação:", permission);
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar notícia</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .caixa {
+            max-width: 1280px;
+            margin: 30px auto;
+        }
+
+        .card-box {
+            border: none;
+            border-radius: 22px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .ql-toolbar.ql-snow,
+        .ql-container.ql-snow {
+            border-color: #d8e0eb;
+        }
+
+        .ql-toolbar.ql-snow {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            background: #fdfdfd;
+        }
+
+        .ql-container.ql-snow {
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            font-size: 18px;
+        }
+
+        #editor {
+            height: 360px;
+            background: white;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            #editor {
+                height: 240px;
+            }
+        }
+
+        .ql-font-arial {
+            font-family: Arial, sans-serif;
+        }
+
+        .ql-font-times-new-roman {
+            font-family: "Times New Roman", serif;
+        }
+
+        .ql-font-courier-new {
+            font-family: "Courier New", monospace;
+        }
+
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before {
+            content: "Arial";
+            font-family: Arial, sans-serif;
+        }
+
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times-new-roman"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times-new-roman"]::before {
+            content: "Times New Roman";
+            font-family: "Times New Roman", serif;
+        }
+
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="courier-new"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="courier-new"]::before {
+            content: "Courier New";
+            font-family: "Courier New", monospace;
+        }
+
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before { content: "12"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before { content: "14"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="16px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16px"]::before { content: "16"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before { content: "18"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before { content: "24"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="32px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="32px"]::before { content: "32"; }
+        .ql-snow .ql-picker.ql-size .ql-picker-label[data-value="42px"]::before,
+        .ql-snow .ql-picker.ql-size .ql-picker-item[data-value="42px"]::before { content: "42"; }
+    </style>
+</head>
+<body>
+
+<div class="container caixa">
+    <div class="card card-box p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0 text-primary">Editar notícia</h2>
+            <div>
+                <a href="/admin" class="btn btn-secondary btn-sm">Voltar ao painel</a>
+                <a href="/logout" class="btn btn-danger btn-sm">Sair</a>
+            </div>
+        </div>
+
+        <form id="form-editar" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Título</label>
+                <input type="text" name="titulo" class="form-control" value="{{ noticia['titulo'] }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Conteúdo</label>
+
+                <div id="toolbar">
+                    <span class="ql-formats">
+                        <select class="ql-font">
+                            <option selected value="arial"></option>
+                            <option value="times-new-roman"></option>
+                            <option value="courier-new"></option>
+                        </select>
+                        <select class="ql-size">
+                            <option value="12px"></option>
+                            <option value="14px"></option>
+                            <option selected value="16px"></option>
+                            <option value="18px"></option>
+                            <option value="24px"></option>
+                            <option value="32px"></option>
+                            <option value="42px"></option>
+                        </select>
+                    </span>
+                    <span class="ql-formats">
+                        <button class="ql-bold"></button>
+                        <button class="ql-italic"></button>
+                        <button class="ql-underline"></button>
+                        <button class="ql-strike"></button>
+                    </span>
+                    <span class="ql-formats">
+                        <select class="ql-color"></select>
+                        <select class="ql-background"></select>
+                    </span>
+                    <span class="ql-formats">
+                        <button class="ql-header" value="1"></button>
+                        <button class="ql-header" value="2"></button>
+                        <button class="ql-blockquote"></button>
+                    </span>
+                    <span class="ql-formats">
+                        <button class="ql-list" value="ordered"></button>
+                        <button class="ql-list" value="bullet"></button>
+                    </span>
+                    <span class="ql-formats">
+                        <button class="ql-align" value=""></button>
+                        <button class="ql-align" value="center"></button>
+                        <button class="ql-align" value="right"></button>
+                        <button class="ql-align" value="justify"></button>
+                    </span>
+                    <span class="ql-formats">
+                        <button class="ql-link"></button>
+                        <button class="ql-clean"></button>
+                    </span>
+                </div>
+
+                <div id="editor">{{ noticia['conteudo'] | safe }}</div>
+                <input type="hidden" name="conteudo" id="conteudo">
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Data</label>
+                    <input name="data" type="date" class="form-control" value="{{ noticia['data'] }}" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Fonte</label>
+                    <input name="fonte" class="form-control" value="{{ noticia['fonte'] }}" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Autor</label>
+                    <input name="autor" class="form-control" value="{{ noticia['autor'] }}" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Categoria</label>
+                    <select name="categoria" class="form-select" required>
+                        <option value="Eventos" {% if noticia['categoria'] == 'Eventos' %}selected{% endif %}>Eventos</option>
+                        <option value="Avisos" {% if noticia['categoria'] == 'Avisos' %}selected{% endif %}>Avisos</option>
+                        <option value="Acadêmico" {% if noticia['categoria'] == 'Acadêmico' %}selected{% endif %}>Acadêmico</option>
+                        <option value="Estágio" {% if noticia['categoria'] == 'Estágio' %}selected{% endif %}>Estágio</option>
+                        <option value="Projetos" {% if noticia['categoria'] == 'Projetos' %}selected{% endif %}>Projetos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-check mb-2">
+                <input type="checkbox" name="destaque" class="form-check-input" id="destaque" {% if noticia['destaque'] == 1 %}checked{% endif %}>
+                <label class="form-check-label" for="destaque">Colocar em destaque</label>
+            </div>
+
+            <div class="form-check mb-3">
+                <input type="checkbox" name="fixada" class="form-check-input" id="fixada" {% if noticia['fixada'] == 1 %}checked{% endif %}>
+                <label class="form-check-label" for="fixada">Fixar no topo</label>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Adicionar mais imagens</label>
+                <input type="file" name="imagens" class="form-control" multiple>
+            </div>
+
+            {% if imagens %}
+            <div class="mb-3">
+                <label class="form-label">Galeria atual</label>
+                <div class="row">
+                    {% for img in imagens %}
+                    <div class="col-md-3 mb-3 img-box">
+                        <img src="/static/uploads/{{ img['arquivo'] }}" class="mb-2">
+                        <a href="/deletar-imagem/{{ img['id'] }}/{{ noticia['id'] }}" class="btn btn-danger btn-sm w-100">Apagar imagem</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <button class="btn btn-success">Salvar alterações</button>
+            <a href="/admin" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.quilljs.com/1.3.7/quill.js"></script>
+<script>
+const Font = Quill.import('formats/font');
+Font.whitelist = ['arial', 'times-new-roman', 'courier-new'];
+Quill.register(Font, true);
+
+const Size = Quill.import('attributors/style/size');
+Size.whitelist = ['12px', '14px', '16px', '18px', '24px', '32px', '42px'];
+Quill.register(Size, true);
+
+const quill = new Quill('#editor', {
+    theme: 'snow',
+    modules: { toolbar: '#toolbar' }
+});
+
+document.querySelector('#form-editar').onsubmit = function () {
+    document.querySelector('#conteudo').value = quill.root.innerHTML;
+};
+</script>
+
+</body>
+</html>
